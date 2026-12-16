@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Mergington High School</title>
+    <link rel="stylesheet" href="admin-styles.css">
+</head>
+<body>
+    <div class="admin-container">
+        <header class="admin-header">
+            <div class="header-content">
+                <h1>📊 Admin Dashboard</h1>
+                <div class="admin-actions">
+                    <button id="refreshBtn" class="btn btn-primary">Refresh Data</button>
+                    <button id="exportBtn" class="btn btn-secondary">Export Data</button>
+                    <button id="backBtn" class="btn btn-secondary">Back to Activities</button>
+                </div>
+            </div>
+            <div class="auth-section">
+                <input type="password" id="adminKey" placeholder="Enter admin key" class="auth-input">
+                <button id="authenticateBtn" class="btn btn-primary">Authenticate</button>
+                <span id="authStatus" class="auth-status"></span>
+            </div>
+        </header>
+
+        <main class="admin-main">
+            <!-- Overview Cards -->
+            <section class="dashboard-section">
+                <h2>Quick Overview</h2>
+                <div class="overview-cards" id="overviewCards">
+                    <div class="card loading">Loading...</div>
+                    <div class="card loading">Loading...</div>
+                    <div class="card loading">Loading...</div>
+                    <div class="card loading">Loading...</div>
+                </div>
+            </section>
+
+            <!-- Popular Activities Chart -->
+            <section class="dashboard-section">
+                <h2>Top Activities by Participation</h2>
+                <div class="chart-container">
+                    <div id="popularActivitiesChart" class="bar-chart"></div>
+                </div>
+            </section>
+
+            <!-- Activity Statistics Table -->
+            <section class="dashboard-section">
+                <h2>Detailed Activity Statistics</h2>
+                <div class="table-responsive">
+                    <table id="activityTable" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Activity Name</th>
+                                <th>Current Participants</th>
+                                <th>Max Capacity</th>
+                                <th>Available Slots</th>
+                                <th>Occupancy %</th>
+                                <th>Schedule</th>
+                            </tr>
+                        </thead>
+                        <tbody id="activityTableBody">
+                            <tr class="loading"><td colspan="6">Loading activity data...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Student Participation Distribution -->
+            <section class="dashboard-section">
+                <h2>Student Participation Analysis</h2>
+                <div class="participation-stats" id="participationStats">
+                    <div class="stat-box loading">Loading...</div>
+                    <div class="stat-box loading">Loading...</div>
+                    <div class="stat-box loading">Loading...</div>
+                </div>
+            </section>
+
+            <!-- Participation Distribution Chart -->
+            <section class="dashboard-section">
+                <h2>Activities Per Student Distribution</h2>
+                <div class="chart-container">
+                    <div id="distributionChart" class="bar-chart"></div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="admin-footer">
+            <p>Last updated: <span id="lastUpdated">-</span></p>
+            <p>&copy; 2024 Mergington High School Management System</p>
+        </footer>
+    </div>
+
+    <script src="admin-dashboard.js"></script>
+</body>
+</html>
